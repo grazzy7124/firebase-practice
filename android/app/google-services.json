@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "583759342927",
+    "project_id": "soda-homework",
+    "storage_bucket": "soda-homework.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:583759342927:android:9a3d69873bf2c11e54293a",
+        "android_client_info": {
+          "package_name": "com.example.firebase"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCD_3qFv3Yg28cybBJkRtumNlNA4a652NY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
