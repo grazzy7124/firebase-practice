@@ -1,17 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'firebase_options.dart';
 
-void main() async {
-
-  WidgetsFlutterBinding.ensureInitialized(); // 비동기 초기화 전 필수
-  await Firebase.initializeApp(               // Firebase 초기화
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
-
+void main() {
   runApp(
-    
     MaterialApp(
       home: MyApp(),
       debugShowCheckedModeBanner: false,
@@ -24,13 +14,12 @@ void main() async {
 }
 
 class Student {
-
   String stdName = '';
   String stdID = '';
   String programID = '';
   double stdGPA = 0.0;
 
-  Student (this.stdName, this.stdID, this.programID, this.stdGPA,);
+  Student(this.stdName, this.stdID, this.programID, this.stdGPA);
 }
 
 class MyApp extends StatefulWidget {
@@ -39,7 +28,6 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-
   final _studentList = <Student>[];
 
   String stdName = '';
@@ -63,32 +51,11 @@ class _MyAppState extends State<MyApp> {
     stdGPA = double.tryParse(result) ?? 0.0;
   }
 
-  void _create(Student student) async {
-    setState(() {
-      _studentList.add(student);
-    });
+  void _create(Student student) {}
 
-  await FirebaseFirestore.instance.collection('student').add({
-    'name': student.stdName,
-    'id': student.stdID,
-    'pid': student.programID,
-    'gpa': student.stdGPA,
-  });
+  void _update(Student student) {}
 
-  print("Create: $stdName, $stdID, $programID, $stdGPA");
-    
-  }
-
-  void _update(Student student) {
-    
-  }
-  
-  void _delete(Student student) {
-    setState(() {
-      _studentList.remove(student);
-    });
-    
-  }
+  void _delete(Student student) {}
 
   @override
   Widget build(BuildContext context) {
@@ -161,10 +128,13 @@ class _MyAppState extends State<MyApp> {
                       onPressed: () {
                         _create(Student(stdName, stdID, programID, stdGPA));
                       },
-                      child: Text('Create',
-                          style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white)),
+                      child: Text(
+                        'Create',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
+                      ),
                     ),
                   ),
                   Expanded(
@@ -178,10 +148,13 @@ class _MyAppState extends State<MyApp> {
                       onPressed: () {
                         print("Read: $stdName, $stdID, $programID, $stdGPA");
                       },
-                      child: Text('Read',
-                          style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white)),
+                      child: Text(
+                        'Read',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
+                      ),
                     ),
                   ),
                   Expanded(
@@ -196,10 +169,13 @@ class _MyAppState extends State<MyApp> {
                         print("Update: $stdName, $stdID, $programID, $stdGPA");
                         _update(Student(stdName, stdID, programID, stdGPA));
                       },
-                      child: Text('Update',
-                          style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white)),
+                      child: Text(
+                        'Update',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
+                      ),
                     ),
                   ),
                   Expanded(
@@ -214,10 +190,13 @@ class _MyAppState extends State<MyApp> {
                         print("Delete: $stdName");
                         _delete(Student(stdName, stdID, programID, stdGPA));
                       },
-                      child: Text('Delete',
-                          style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white)),
+                      child: Text(
+                        'Delete',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
+                      ),
                     ),
                   ),
                 ],
@@ -256,43 +235,14 @@ class _MyAppState extends State<MyApp> {
                 ],
               ),
               SizedBox(height: 10.0),
-              // Firebase StreamBuilder 제거됨
               Text(
                 '데이터 출력은 콘솔 로그에서 확인하세요.',
                 style: TextStyle(fontStyle: FontStyle.italic),
               ),
-              StreamBuilder(
-                stream: FirebaseFirestore.instance.collection('student').snapshots(),
-                builder: (context, snapshot) {
-                  if (!snapshot.hasData) {
-                    return CircularProgressIndicator();
-                  }
-                  final documents = snapshot.data!.docs;
-                  // 책에는 final documents = snapshot.data.documents;라고 되어있는데
-                  // documents는 deprecated됐고 지금은 docs를 쓴다고 함.
-
-                  return Column(
-                    children: documents.map((doc) => _buildItemWidget(doc)).toList(),
-                  );
-                }
-              )
             ],
           ),
         ),
       ),
-    );
-  }
-
-  Widget _buildItemWidget(DocumentSnapshot doc) {
-    final student = Student(doc['name'], doc['id'], doc['pid'], doc['gpa']);
-    
-    return Row(
-      children: [
-        Expanded(child: Text(student.stdName)),
-        Expanded(child: Text(student.stdID)),
-        Expanded(child: Text(student.programID)),
-        Expanded(child: Text(student.stdGPA.toString())),
-      ],
     );
   }
 }
@@ -303,7 +253,7 @@ InputDecoration textFieldInputDecoration(String labelText, Icon iconType) {
     filled: true,
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.all(Radius.circular(20.0)),
-      borderSide: BorderSide(color: Colors.blue, width: 2.0),
+      borderSide: BorderSide(color: const Color.fromARGB(255, 176, 154, 216), width: 2.0),
     ),
     prefixIcon: iconType,
     labelText: labelText,
@@ -318,4 +268,3 @@ TextStyle simpleTextStyle() {
 RoundedRectangleBorder raisedButtonBorder() {
   return RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.0));
 }
-
